@@ -7,13 +7,12 @@ shoot the collage itself. The mic Pi already serves the page and is usually a
 where Caddy already serves every other static asset. The frame Pi then runs in
 image_url mode with no browser at all.
 
-This is also the *only* place the refresh is decided. frame.png changes only
-when the birds change, so the frame Pi can gate on the image itself (a
-conditional GET) instead of re-deriving the same answer from the API on its own
-clock. Two gates on two machines race: a bird arriving between the last render
-and the frame Pi's poll flips its signature while the published image still
-predates the bird, and the panel is then stranded on the stale collage until the
-next species change or the daily heal, with both machines logging success.
+frame.png changes only when the birds change, but the frame Pi still decides
+when to download it from the API on its own clock. Those two gates race: a bird
+arriving between the last render and the frame Pi's poll flips its signature
+while the published image still predates the bird, and the panel is then stranded
+on the stale collage until the next species change or the daily heal, with both
+machines logging success.
 
 Settings come from the environment first (FRAME_URL, FRAME_OUT, ...) so the
 systemd unit can pass no arguments at all and /etc/birdframe/publish.env is the
