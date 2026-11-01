@@ -208,6 +208,10 @@ def main():
     ap.add_argument("--lowercase", action=argparse.BooleanOptionalAction,
                     default=env_default("FRAME_LOWERCASE", "", str).lower()
                     in ("1", "true", "yes", "on"))
+    # shoot() draws no names unless told to, so the look of the frame is set here.
+    ap.add_argument("--bird-names", action=argparse.BooleanOptionalAction,
+                    default=env_default("FRAME_BIRD_NAMES", "", str).lower()
+                    in ("1", "true", "yes", "on"))
     ap.add_argument("--mat", type=float, default=env_default("FRAME_MAT", 0.04, float))
     ap.add_argument("--small-floor", type=float, default=env_default("FRAME_SMALL_FLOOR", 0.04, float))
     ap.add_argument("--count-exp", type=float,
@@ -264,6 +268,7 @@ def main():
                        # to cover the same window or a change outside the drawn
                        # window triggers a full repaint of an identical collage.
                        window_hours=a.hours,
+                       bird_names=a.bird_names,
                        user=a.user, password=a.password)
     except Exception as e:
         # Non-zero so `systemctl --failed` surfaces it. The previous frame.png is
